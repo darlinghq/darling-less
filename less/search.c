@@ -1854,13 +1854,20 @@ static int scheme_length(constant char *uri, size_t uri_len)
 
 /*
  * Does a URI contain any dangerous characters?
+ * The URI is substituted into a shell command (the LESS_OSC8_scheme handler),
+ * and the default file handler passes part of it to eval, so reject
+ * quotes, shell metacharacters, redirections, backslash, whitespace and
+ * control characters.  Parentheses stay allowed for man: links.
  */
 static lbool bad_uri(constant char *uri, size_t uri_len)
 {
 	size_t i;
 	for (i = 0;  i < uri_len;  i++)
-		if (strchr("'\"", uri[i]) != NULL)
+	{
+		unsigned char ch = (unsigned char) uri[i];
+		if (ch <= ' ' || ch == 0x7f || strchr("'\"`$;|&<>\\", ch) != NULL)
 			return TRUE;
+	}
 	return FALSE;
 }
 

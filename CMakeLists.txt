@@ -32,6 +32,7 @@ add_darling_executable(less
 	less/cvt.c
 	less/decode.c
 	less/edit.c
+	less/evar.c
 	less/filename.c
 	less/forwback.c
 	less/help.c
@@ -40,6 +41,7 @@ add_darling_executable(less
 	less/jump.c
 	less/line.c
 	less/linenum.c
+	less/lesskey_parse.c
 	less/lsystem.c
 	less/main.c
 	less/mark.c
@@ -57,6 +59,7 @@ add_darling_executable(less
 	less/tags.c
 	less/ttyin.c
 	less/version.c
+	less/xbuf.c
 )
 add_darling_executable(lessecho less/lessecho.c)
 
